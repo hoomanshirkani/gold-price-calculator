@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاسبه قیمت واقعی طلا | اجرت، سود و مالیات بر ارزش افزوده</title>
-<meta name="description" content="ماشین‌حساب قیمت طلا: محاسبه دقیق قیمت نهایی طلا با اجرت، سود فروشنده و مالیات بر ارزش افزوده (فقط روی اجرت و سود). فاکتور طلافروشی خود را بررسی کنید.">
+<title>محاسبه قیمت واقعی طلا و سکه | طلای نو، دست‌دوم، آب‌شده، شمش و سکه</title>
+<meta name="description" content="ماشین‌حساب قیمت طلا و سکه: طلای نو با اجرت و مالیات درست، خرید و فروش طلای دست‌دوم، طلای آب‌شده و شمش بر اساس مظنه، و سکه با ارزش ذاتی و حباب.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
@@ -14,94 +14,82 @@
     --ok:#1f7a4d; --ok-soft:#e3f4ea; --bad:#b3261e; --bad-soft:#fbe6e4;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8}
-  header{background:linear-gradient(135deg,#8a6508,#d4a52a);color:#fff;padding:28px 16px 34px;text-align:center}
-  header h1{margin:0;font-size:1.55rem}
-  header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
-  main{max-width:760px;margin:-18px auto 40px;padding:0 14px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+  header{background:linear-gradient(135deg,#8a6508,#d4a52a);color:#fff;padding:26px 16px 34px;text-align:center}
+  header h1{margin:0;font-size:1.5rem}
+  header p{margin:6px 0 0;opacity:.92;font-size:.92rem}
+  main{max-width:780px;margin:-18px auto 40px;padding:0 14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(80,60,10,.05)}
-  h2{font-size:1.1rem;margin:0 0 14px;color:#6b4e06}
+  h2{font-size:1.08rem;margin:0 0 14px;color:#6b4e06}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media (max-width:560px){.grid{grid-template-columns:1fr}}
   label{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px}
   .hint{font-size:.78rem;color:var(--muted);font-weight:400}
   .field{position:relative}
-  input{width:100%;font:inherit;font-size:1.05rem;padding:10px 12px;padding-left:58px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink);direction:ltr;text-align:right}
-  input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  input,select{width:100%;font:inherit;font-size:1.02rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink)}
+  input{padding-left:62px;direction:ltr;text-align:right}
+  input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .unit{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--muted);pointer-events:none}
-  .toggle{display:flex;gap:6px;margin-bottom:6px}
-  .toggle button{flex:1;font:inherit;font-size:.82rem;padding:4px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
+  .toggle{display:flex;gap:6px}
+  .toggle button{flex:1;font:inherit;font-size:.85rem;padding:6px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
   .toggle button.on{background:var(--gold-soft);border-color:var(--gold);color:#6b4e06;font-weight:700}
-  table{width:100%;border-collapse:collapse;font-size:.97rem}
-  td{padding:9px 4px;border-bottom:1px dashed var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+  @media (max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+  .tabs button{font:inherit;font-size:.92rem;padding:10px 6px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:linear-gradient(135deg,#8a6508,#c9971f);color:#fff;border-color:transparent;font-weight:700}
+  .panel{display:none}.panel.on{display:block}
+  .mb{margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:.96rem}
+  td{padding:9px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
   td:last-child{text-align:left;font-weight:600;white-space:nowrap}
-  td small{color:var(--muted);font-weight:400}
+  td small{color:var(--muted);font-weight:400;display:block;font-size:.78rem;line-height:1.5}
+  tr.neg td:last-child{color:var(--bad)}
+  tr.info td{color:var(--muted)}
   tr.total td{border-bottom:none;border-top:2px solid var(--gold);font-size:1.12rem;color:#6b4e06;padding-top:12px}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
   @media (max-width:560px){.compare{grid-template-columns:1fr}}
   .box{border-radius:12px;padding:14px}
   .box.ok{background:var(--ok-soft);border:1px solid #b9e2c9}
   .box.bad{background:var(--bad-soft);border:1px solid #f1c1bc}
   .box .t{font-size:.85rem;font-weight:700}
-  .box .v{font-size:1.2rem;font-weight:800;margin-top:4px}
+  .box .v{font-size:1.18rem;font-weight:800;margin-top:4px}
   .box.ok .t,.box.ok .v{color:var(--ok)}
   .box.bad .t,.box.bad .v{color:var(--bad)}
-  .alert{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+  .alert{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.94rem}
   .alert.bad{background:var(--bad-soft);color:var(--bad)}
   .alert.ok{background:var(--ok-soft);color:var(--ok)}
   .alert.info{background:var(--gold-soft);color:#6b4e06}
-  .words{font-size:.82rem;color:var(--muted);margin-top:2px;min-height:1.2em}
-  .formula{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+  .words{font-size:.8rem;color:var(--muted);margin-top:2px;min-height:1.2em}
+  .formula{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
   .formula div{margin:3px 0}
-  ul{padding-right:18px;margin:6px 0}
+  ul{padding-right:18px;margin:8px 0 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 14px 30px}
   .btn{font:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:16px 0}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>محاسبه قیمت واقعی طلا</h1>
-  <p>اجرت + سود فروشنده + مالیات بر ارزش افزوده — طبق فرمول اتحادیه</p>
+  <h1>محاسبه قیمت واقعی طلا و سکه</h1>
+  <p>طلای نو · دست‌دوم · آب‌شده و شمش · سکه — با مالیات درست</p>
 </header>
 
 <main>
+  <!-- Shared market prices -->
   <section class="card">
-    <h2>مشخصات خرید</h2>
+    <h2>قیمت روز بازار</h2>
     <div class="grid">
       <div>
-        <label for="weight">وزن طلا <span class="hint">(گرم)</span></label>
-        <div class="field"><input id="weight" inputmode="decimal" placeholder="مثلاً ۵٫۲۵"><span class="unit">گرم</span></div>
+        <label for="p18">قیمت هر گرم طلای ۱۸ عیار</label>
+        <div class="field"><input id="p18" inputmode="numeric" placeholder="قیمت روز"><span class="unit cur">تومان</span></div>
+        <div class="words" id="p18Words"></div>
       </div>
       <div>
-        <label for="price">قیمت هر گرم طلای ۱۸ عیار</label>
-        <div class="field"><input id="price" inputmode="numeric" placeholder="قیمت روز"><span class="unit" id="priceUnit">تومان</span></div>
-        <div class="words" id="priceWords"></div>
+        <label for="mazaneh">یا مظنه <span class="hint">(یک مثقال ۷۰۵)</span></label>
+        <div class="field"><input id="mazaneh" inputmode="numeric" placeholder="خودکار تبدیل می‌شود"><span class="unit cur">تومان</span></div>
+        <div class="words">گرم ۱۸ عیار = مظنه ÷ ۴٫۳۳۱۸</div>
       </div>
-
-      <div>
-        <label>اجرت ساخت</label>
-        <div class="toggle" id="ojratMode">
-          <button type="button" data-v="pct" class="on">درصد</button>
-          <button type="button" data-v="amt">مبلغ کل</button>
-        </div>
-        <div class="field"><input id="ojrat" inputmode="decimal" placeholder="مثلاً ۱۵"><span class="unit" id="ojratUnit">٪</span></div>
-      </div>
-      <div>
-        <label for="sood">سود فروشنده <span class="hint">(پیش‌فرض ۷٪)</span></label>
-        <div class="field"><input id="sood" inputmode="decimal" value="7"><span class="unit">٪</span></div>
-      </div>
-
-      <div>
-        <label for="vat">نرخ مالیات بر ارزش افزوده <span class="hint">(۱۴۰۵: ۱۰٪)</span></label>
-        <div class="field"><input id="vat" inputmode="decimal" value="10"><span class="unit">٪</span></div>
-      </div>
-      <div>
-        <label for="stone">حق‌العمل / سنگ <span class="hint">(اختیاری)</span></label>
-        <div class="field"><input id="stone" inputmode="numeric" placeholder="۰"><span class="unit" id="stoneUnit">تومان</span></div>
-      </div>
-
       <div>
         <label>واحد پول</label>
         <div class="toggle" id="currency">
@@ -110,179 +98,439 @@
         </div>
       </div>
       <div>
-        <label for="invoice">مبلغ فاکتور فروشنده <span class="hint">(اختیاری، برای مقایسه)</span></label>
-        <div class="field"><input id="invoice" inputmode="numeric" placeholder="مبلغی که از شما خواسته‌اند"><span class="unit" id="invoiceUnit">تومان</span></div>
+        <label for="vat">نرخ مالیات بر ارزش افزوده <span class="hint">(۱۴۰۵: ۱۰٪)</span></label>
+        <div class="field"><input id="vat" inputmode="decimal" value="10"><span class="unit">٪</span></div>
       </div>
     </div>
   </section>
 
-  <section class="card" id="resultCard">
-    <h2>ریز محاسبه (روش درست)</h2>
-    <table>
-      <tr><td>ارزش طلای خام <small id="r_goldLbl"></small></td><td id="r_gold">—</td></tr>
-      <tr><td>اجرت ساخت <small id="r_ojratLbl"></small></td><td id="r_ojrat">—</td></tr>
-      <tr><td>سود فروشنده <small id="r_soodLbl"></small></td><td id="r_sood">—</td></tr>
-      <tr id="row_stone" style="display:none"><td>حق‌العمل / سنگ</td><td id="r_stone">—</td></tr>
-      <tr><td>مالیات بر ارزش افزوده <small id="r_vatLbl"></small></td><td id="r_vat">—</td></tr>
-      <tr class="total"><td>قیمت نهایی</td><td id="r_total">—</td></tr>
-    </table>
-    <div class="words" id="totalWords"></div>
+  <!-- Mode tabs -->
+  <section class="card">
+    <div class="tabs" id="tabs">
+      <button type="button" data-v="new" class="on">طلای نو</button>
+      <button type="button" data-v="used">طلای دست‌دوم</button>
+      <button type="button" data-v="melted">آب‌شده و شمش</button>
+      <button type="button" data-v="coin">سکه</button>
+    </div>
 
-    <div class="compare">
-      <div class="box ok"><div class="t">✅ مالیات درست (فقط روی اجرت و سود)</div><div class="v" id="c_ok">—</div></div>
-      <div class="box bad"><div class="t">❌ اگر مالیات روی کل قیمت کشیده شود</div><div class="v" id="c_bad">—</div></div>
+    <!-- NEW -->
+    <div class="panel on" id="panel-new">
+      <div class="grid">
+        <div>
+          <label for="n_w">وزن <span class="hint">(گرم)</span></label>
+          <div class="field"><input id="n_w" inputmode="decimal" placeholder="مثلاً ۵٫۲۵"><span class="unit">گرم</span></div>
+        </div>
+        <div>
+          <label>اجرت ساخت</label>
+          <div class="toggle mb" id="n_ojMode">
+            <button type="button" data-v="pct" class="on">درصد</button>
+            <button type="button" data-v="amt">مبلغ کل</button>
+          </div>
+          <div class="field"><input id="n_oj" inputmode="decimal" placeholder="مثلاً ۱۵"><span class="unit" id="n_ojUnit">٪</span></div>
+        </div>
+        <div>
+          <label for="n_sood">سود فروشنده <span class="hint">(معمولاً ۷٪)</span></label>
+          <div class="field"><input id="n_sood" inputmode="decimal" value="7"><span class="unit">٪</span></div>
+        </div>
+        <div>
+          <label for="n_stone">حق‌العمل / سنگ <span class="hint">(اختیاری)</span></label>
+          <div class="field"><input id="n_stone" inputmode="numeric" placeholder="۰"><span class="unit cur">تومان</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USED -->
+    <div class="panel" id="panel-used">
+      <div class="toggle mb" id="u_side">
+        <button type="button" data-v="buy" class="on">می‌خرم (از طلافروش)</button>
+        <button type="button" data-v="sell">می‌فروشم (به طلافروش)</button>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="u_w">وزن کل <span class="hint">(گرم)</span></label>
+          <div class="field"><input id="u_w" inputmode="decimal" placeholder="وزن روی ترازو"><span class="unit">گرم</span></div>
+        </div>
+        <div>
+          <label for="u_sw">وزن سنگ / نگین / ناخالصی <span class="hint">(کسر می‌شود)</span></label>
+          <div class="field"><input id="u_sw" inputmode="decimal" placeholder="۰"><span class="unit">گرم</span></div>
+        </div>
+        <div class="u-buy">
+          <label for="u_sood">سود فروشنده <span class="hint">(معمولاً ۵ تا ۷٪)</span></label>
+          <div class="field"><input id="u_sood" inputmode="decimal" value="7"><span class="unit">٪</span></div>
+        </div>
+        <div class="u-buy">
+          <label for="u_oj">اجرت <span class="hint">(دست‌دوم معمولاً صفر)</span></label>
+          <div class="field"><input id="u_oj" inputmode="decimal" value="0"><span class="unit">٪</span></div>
+        </div>
+        <div class="u-sell" style="display:none">
+          <label for="u_basis">عیار مبنای خرید طلافروش</label>
+          <select id="u_basis">
+            <option value="750">۷۵۰ — با فاکتور، فروش به فروشگاه مبدأ</option>
+            <option value="740" selected>۷۴۰ — رایج در بیشتر طلافروشی‌ها</option>
+            <option value="735">۷۳۵</option>
+            <option value="705">۷۰۵ — مبنای آب‌شده</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- MELTED / BULLION -->
+    <div class="panel" id="panel-melted">
+      <div class="toggle mb" id="m_side">
+        <button type="button" data-v="buy" class="on">می‌خرم</button>
+        <button type="button" data-v="sell">می‌فروشم</button>
+      </div>
+      <div class="grid">
+        <div>
+          <label>وزن</label>
+          <div class="toggle mb" id="m_unit">
+            <button type="button" data-v="g" class="on">گرم</button>
+            <button type="button" data-v="mq">مثقال</button>
+          </div>
+          <div class="field"><input id="m_w" inputmode="decimal" placeholder="وزن روی برگه ری‌گیری"><span class="unit" id="m_wUnit">گرم</span></div>
+        </div>
+        <div>
+          <label for="m_pur">عیار <span class="hint">(از برگه ری‌گیری / انگ)</span></label>
+          <select id="m_purSel" class="mb">
+            <option value="705">۷۰۵ — آب‌شده (۱۷ عیار)</option>
+            <option value="750" selected>۷۵۰ — ۱۸ عیار</option>
+            <option value="900">۹۰۰ — ۲۱٫۶ عیار</option>
+            <option value="995">۹۹۵ — شمش</option>
+            <option value="999.9">۹۹۹٫۹ — شمش ۲۴ عیار</option>
+            <option value="custom">عیار دیگر…</option>
+          </select>
+          <div class="field" id="m_purWrap" style="display:none"><input id="m_pur" inputmode="decimal" placeholder="مثلاً ۷۴۲"><span class="unit">از ۱۰۰۰</span></div>
+        </div>
+        <div>
+          <label for="m_fee">کارمزد / حق‌العمل فروشنده <span class="hint">(اختیاری)</span></label>
+          <div class="field"><input id="m_fee" inputmode="decimal" value="0"><span class="unit">٪</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COIN -->
+    <div class="panel" id="panel-coin">
+      <div class="toggle mb" id="c_side">
+        <button type="button" data-v="buy" class="on">می‌خرم</button>
+        <button type="button" data-v="sell">می‌فروشم</button>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="c_type">نوع سکه</label>
+          <select id="c_type">
+            <option value="8.133|900">سکه تمام امامی (طرح جدید) — ۸٫۱۳۳ گرم</option>
+            <option value="8.133|900">سکه تمام بهار آزادی (طرح قدیم) — ۸٫۱۳۳ گرم</option>
+            <option value="4.0665|900">نیم سکه — ۴٫۰۶۷ گرم</option>
+            <option value="2.0332|900">ربع سکه — ۲٫۰۳۳ گرم</option>
+            <option value="1.01|900">سکه گرمی — ۱٫۰۱ گرم</option>
+            <option value="custom">سکه دیگر (پارسیان و …)</option>
+          </select>
+        </div>
+        <div>
+          <label for="c_n">تعداد</label>
+          <div class="field"><input id="c_n" inputmode="numeric" value="1"><span class="unit">عدد</span></div>
+        </div>
+        <div class="c-custom" style="display:none">
+          <label for="c_cw">وزن هر سکه</label>
+          <div class="field"><input id="c_cw" inputmode="decimal" placeholder="مثلاً ۰٫۵"><span class="unit">گرم</span></div>
+        </div>
+        <div class="c-custom" style="display:none">
+          <label for="c_cp">عیار</label>
+          <div class="field"><input id="c_cp" inputmode="decimal" value="750"><span class="unit">از ۱۰۰۰</span></div>
+        </div>
+        <div>
+          <label for="c_mkt">قیمت بازار هر سکه <span class="hint">(برای محاسبه حباب و فاکتور)</span></label>
+          <div class="field"><input id="c_mkt" inputmode="numeric" placeholder="قیمت روز سکه"><span class="unit cur">تومان</span></div>
+          <div class="words" id="c_mktWords"></div>
+        </div>
+        <div>
+          <label for="c_fee">حق‌العمل فروشنده <span class="hint">(اختیاری)</span></label>
+          <div class="field"><input id="c_fee" inputmode="decimal" value="0"><span class="unit">٪</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <label for="invoice" id="invoiceLbl">مبلغ فاکتور فروشنده <span class="hint">(اختیاری، برای مقایسه)</span></label>
+      <div class="field"><input id="invoice" inputmode="numeric" placeholder="مبلغی که از شما خواسته‌اند"><span class="unit cur">تومان</span></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="card">
+    <h2 id="resTitle">ریز محاسبه</h2>
+    <div id="resBody"><div class="empty">قیمت روز و وزن را وارد کنید.</div></div>
+    <div class="words" id="totalWords"></div>
+    <div class="compare" id="compare" style="display:none">
+      <div class="box ok"><div class="t">✅ مالیات درست (فقط روی اجرت، سود و حق‌العمل)</div><div class="v" id="c_ok"></div></div>
+      <div class="box bad"><div class="t">❌ اگر مالیات روی کل مبلغ کشیده شود</div><div class="v" id="c_bad"></div></div>
     </div>
     <div class="alert info" id="diffMsg" style="display:none"></div>
     <div class="alert" id="invoiceMsg" style="display:none"></div>
     <div style="margin-top:12px;text-align:left"><button class="btn" id="reset" type="button">پاک کردن</button></div>
   </section>
 
+  <!-- Formulas -->
   <section class="card">
-    <h2>فرمول محاسبه</h2>
-    <div class="formula">
-      <div>ارزش طلای خام = وزن × قیمت هر گرم</div>
-      <div>اجرت = درصد اجرت × ارزش طلای خام</div>
-      <div>سود فروشنده = درصد سود × (ارزش طلای خام + اجرت)</div>
-      <div>مالیات = نرخ مالیات × (اجرت + سود + حق‌العمل)</div>
-      <div><b>قیمت نهایی = ارزش طلای خام + اجرت + سود + حق‌العمل + مالیات</b></div>
-    </div>
-    <ul>
-      <li>طبق قانون مالیات بر ارزش افزوده، <b>اصل طلا از مالیات معاف است</b>؛ مالیات فقط به اجرت ساخت، سود فروشنده و حق‌العمل تعلق می‌گیرد.</li>
-      <li>نرخ مالیات بر ارزش افزوده در سال ۱۴۰۵ برابر ۱۰٪ است. اگر نرخ تغییر کرد، عدد آن را در فیلد بالا عوض کنید.</li>
-      <li>سود فروشنده معمولاً ۷٪ است، ولی ممکن است فروشنده کمتر بگیرد.</li>
-      <li>در خرید طلای دست‌دوم یا شمش بدون اجرت، اجرت را صفر بگذارید.</li>
-    </ul>
+    <h2>فرمول و نکات</h2>
+    <div id="help"></div>
   </section>
 </main>
 
-<footer>این ماشین‌حساب صرفاً جهت اطلاع است؛ قیمت روز طلا را از منابع معتبر بگیرید.</footer>
+<footer>این ماشین‌حساب صرفاً جهت اطلاع است و مشاوره مالی یا حقوقی نیست. قیمت روز را از منابع معتبر بگیرید.</footer>
 
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const faDigits = '۰۱۲۳۴۵۶۷۸۹', arDigits = '٠١٢٣٤٥٦٧٨٩';
-  let ojratMode = 'pct', currency = 'toman';
+  const MESGHAL = 4.6083;              // grams per mesghal
+  const MAZ_K = MESGHAL * 705 / 750;   // ≈ 4.3318
+  const faD='۰۱۲۳۴۵۶۷۸۹', arD='٠١٢٣٤٥٦٧٨٩';
+  const S = {mode:'new', currency:'toman', ojMode:'pct', uSide:'buy', mSide:'buy', mUnit:'g', cSide:'buy'};
 
-  // Convert Persian/Arabic digits and separators to a plain number string
+  // ---------- helpers ----------
   function normalize(s){
-    s = String(s || '');
-    for (let i=0;i<10;i++){ s = s.split(faDigits[i]).join(i).split(arDigits[i]).join(i); }
-    s = s.replace(/[٫\/]/g,'.').replace(/[,،٬\s]/g,'');
+    s=String(s||'');
+    for(let i=0;i<10;i++){ s=s.split(faD[i]).join(i).split(arD[i]).join(i); }
+    s=s.replace(/[٫\/]/g,'.').replace(/[,،٬\s]/g,'');
     return s.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');
   }
-  function num(id){ const v = parseFloat(normalize($(id).value)); return isNaN(v) ? 0 : v; }
-  const toFa = s => String(s).replace(/\d/g, d => faDigits[d]);
-  function money(n){ return toFa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬') + ' ' + (currency==='toman'?'تومان':'ریال'); }
-  function pct(n){ return toFa(+n.toFixed(2)) + '٪'; }
+  const num = id => { const v=parseFloat(normalize($(id).value)); return isNaN(v)?0:v; };
+  const toFa = s => String(s).replace(/\d/g,d=>faD[d]).replace(/\./g,'٫');
+  const curName = () => S.currency==='toman'?'تومان':'ریال';
+  const money = n => toFa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' '+curName();
+  const pct = n => toFa(+(+n).toFixed(2))+'٪';
+  const g = n => toFa(+(+n).toFixed(3))+' گرم';
+  const fmtInt = v => { const r=normalize(v).split('.')[0]; return r?Number(r).toLocaleString('en-US'):''; };
 
-  // Number to Persian words (for readability of big numbers)
   const ones=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'];
   const teens=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'];
   const tens=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'];
-  const hundreds=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'];
+  const hund=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'];
   const scales=['','هزار','میلیون','میلیارد','هزار میلیارد'];
-  function three(n){
-    const p=[]; const h=Math.floor(n/100), r=n%100;
-    if(h) p.push(hundreds[h]);
-    if(r>=10&&r<20) p.push(teens[r-10]);
-    else { const t=Math.floor(r/10), o=r%10; if(t) p.push(tens[t]); if(o) p.push(ones[o]); }
-    return p.join(' و ');
+  function three(n){ const p=[],h=Math.floor(n/100),r=n%100; if(h)p.push(hund[h]);
+    if(r>=10&&r<20)p.push(teens[r-10]); else{const t=Math.floor(r/10),o=r%10; if(t)p.push(tens[t]); if(o)p.push(ones[o]);} return p.join(' و '); }
+  function words(n){ n=Math.round(n); if(n<=0) return ''; const parts=[]; let i=0;
+    while(n>0&&i<scales.length){const c=n%1000; if(c)parts.unshift(three(c)+(scales[i]?' '+scales[i]:'')); n=Math.floor(n/1000); i++;}
+    return parts.join(' و ')+' '+curName(); }
+
+  // ---------- inputs ----------
+  const moneyFields=['p18','mazaneh','n_stone','c_mkt','invoice'];
+  moneyFields.forEach(id=>$(id).addEventListener('input',e=>{
+    e.target.value=fmtInt(e.target.value);
+    if(id==='p18'){ const v=num('p18'); $('mazaneh').value=v?Math.round(v*MAZ_K).toLocaleString('en-US'):''; }
+    if(id==='mazaneh'){ const v=num('mazaneh'); $('p18').value=v?Math.round(v/MAZ_K).toLocaleString('en-US'):''; }
+    calc();
+  }));
+  ['vat','n_w','n_oj','n_sood','u_w','u_sw','u_sood','u_oj','m_w','m_pur','m_fee','c_n','c_cw','c_cp','c_fee'].forEach(id=>
+    $(id).addEventListener('input',()=>{ if(id==='n_oj'&&S.ojMode==='amt') $(id).value=fmtInt($(id).value); calc(); }));
+  ['u_basis','c_type','m_purSel'].forEach(id=>$(id).addEventListener('change',()=>{
+    $('m_purWrap').style.display=$('m_purSel').value==='custom'?'':'none';
+    document.querySelectorAll('.c-custom').forEach(el=>el.style.display=$('c_type').value==='custom'?'':'none');
+    calc();
+  }));
+
+  function toggle(groupId,key,after){
+    $(groupId).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      $(groupId).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); S[key]=b.dataset.v; if(after)after(b.dataset.v); calc();
+    }));
   }
-  function words(n){
-    n=Math.round(n); if(!n) return '';
-    const parts=[]; let i=0;
-    while(n>0 && i<scales.length){ const c=n%1000; if(c) parts.unshift(three(c)+(scales[i]?' '+scales[i]:'')); n=Math.floor(n/1000); i++; }
-    return parts.join(' و ') + ' ' + (currency==='toman'?'تومان':'ریال');
+  toggle('tabs','mode',v=>{ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+v)); });
+  toggle('currency','currency',()=>{ document.querySelectorAll('.cur').forEach(el=>el.textContent=curName()); if(S.ojMode==='amt')$('n_ojUnit').textContent=curName(); });
+  toggle('n_ojMode','ojMode',v=>{ $('n_oj').value=''; $('n_ojUnit').textContent=v==='pct'?'٪':curName(); $('n_oj').placeholder=v==='pct'?'مثلاً ۱۵':'مبلغ کل اجرت'; });
+  toggle('u_side','uSide',v=>{ document.querySelectorAll('.u-buy').forEach(e=>e.style.display=v==='buy'?'':'none'); document.querySelectorAll('.u-sell').forEach(e=>e.style.display=v==='sell'?'':'none'); });
+  toggle('m_side','mSide');
+  toggle('c_side','cSide');
+  toggle('m_unit','mUnit',v=>{ $('m_wUnit').textContent=v==='g'?'گرم':'مثقال'; });
+
+  // ---------- calculators: return {rows,total,side,taxBase?,wrong?,note?} ----------
+  const perGram = (p18,purity) => p18*purity/750;
+
+  function calcNew(p18,vat){
+    const w=num('n_w'); if(!w) return null;
+    const gold=w*p18;
+    const oj = S.ojMode==='pct' ? gold*num('n_oj')/100 : num('n_oj');
+    const sp=num('n_sood'); const sood=(gold+oj)*sp/100; const stone=num('n_stone');
+    const base=oj+sood+stone, tax=base*vat/100, total=gold+base+tax;
+    const rows=[
+      ['ارزش طلای خام', gold, `${g(w)} × ${money(p18)}`],
+      ['اجرت ساخت', oj, gold?`${pct(oj/gold*100)} از ارزش طلا`:''],
+      ['سود فروشنده', sood, `${pct(sp)} از (طلا + اجرت)`],
+    ];
+    if(stone) rows.push(['حق‌العمل / سنگ', stone, '']);
+    rows.push(['مالیات بر ارزش افزوده', tax, `${pct(vat)} از (اجرت + سود${stone?' + حق‌العمل':''}) — اصل طلا معاف است`]);
+    return {rows,total,side:'buy',wrong:gold+base+(gold+base)*vat/100};
   }
 
-  // Live thousand-separator formatting for money fields
-  ['price','stone','invoice'].forEach(id=>{
-    $(id).addEventListener('input', e=>{
-      const raw = normalize(e.target.value).split('.')[0];
-      e.target.value = raw ? Number(raw).toLocaleString('en-US') : '';
-      calc();
-    });
-  });
-  ['weight','ojrat','sood','vat'].forEach(id=>{
-    $(id).addEventListener('input', ()=>{
-      if (id==='ojrat' && ojratMode==='amt'){
-        const raw = normalize($(id).value).split('.')[0];
-        $(id).value = raw ? Number(raw).toLocaleString('en-US') : '';
-      }
-      calc();
-    });
-  });
-
-  function setupToggle(groupId, cb){
-    $(groupId).querySelectorAll('button').forEach(b=>{
-      b.addEventListener('click', ()=>{
-        $(groupId).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-        b.classList.add('on'); cb(b.dataset.v); calc();
-      });
-    });
+  function calcUsed(p18,vat){
+    const w=num('u_w'), sw=num('u_sw'); if(!w) return null;
+    const net=Math.max(w-sw,0);
+    if(S.uSide==='buy'){
+      const gold=net*p18, ojp=num('u_oj'), oj=gold*ojp/100, sp=num('u_sood'), sood=(gold+oj)*sp/100;
+      const tax=(oj+sood)*vat/100, total=gold+oj+sood+tax;
+      const rows=[];
+      if(sw) rows.push(['وزن خالص طلا', null, `${g(w)} − ${g(sw)} = ${g(net)}`, 'info']);
+      rows.push(['ارزش طلای خام', gold, `${g(net)} × ${money(p18)}`]);
+      if(oj) rows.push(['اجرت', oj, `${pct(ojp)}`]);
+      rows.push(['سود فروشنده', sood, `${pct(sp)}`]);
+      rows.push(['مالیات بر ارزش افزوده', tax, `${pct(vat)} فقط از ${oj?'اجرت + ':''}سود`]);
+      return {rows,total,side:'buy',wrong:(gold+oj+sood)*(1+vat/100),
+        note:'طلای دست‌دوم نباید اجرت ساخت کامل داشته باشد و مالیات فقط به سود فروشنده تعلق می‌گیرد.'};
+    } else {
+      const basis=+$('u_basis').value, fair=net*p18, offer=net*perGram(p18,basis);
+      const rows=[];
+      if(sw) rows.push(['وزن خالص طلا', null, `${g(w)} − ${g(sw)} = ${g(net)}`, 'info']);
+      rows.push(['ارزش کامل با عیار ۷۵۰', fair, `${g(net)} × ${money(p18)}`]);
+      if(basis!==750) rows.push([`کسر بابت مبنای ${toFa(basis)}`, offer-fair, `${pct((750-basis)/750*100)} کمتر`, 'neg']);
+      rows.push(['مالیات', 0, 'فروش طلای شخصی مالیات ندارد', 'info']);
+      return {rows,total:offer,side:'sell',
+        note:'اجرت، سود و مالیاتی که هنگام خرید پرداخته‌اید در فروش برنمی‌گردد. فروش با فاکتور به فروشگاه مبدأ معمولاً با مبنای ۷۵۰ است.'};
+    }
   }
-  setupToggle('ojratMode', v=>{
-    ojratMode=v; $('ojrat').value='';
-    $('ojratUnit').textContent = v==='pct' ? '٪' : (currency==='toman'?'تومان':'ریال');
-    $('ojrat').placeholder = v==='pct' ? 'مثلاً ۱۵' : 'مبلغ کل اجرت';
-    $('ojrat').inputMode = v==='pct' ? 'decimal' : 'numeric';
-  });
-  setupToggle('currency', v=>{
-    currency=v; const u = v==='toman'?'تومان':'ریال';
-    ['priceUnit','stoneUnit','invoiceUnit'].forEach(id=>$(id).textContent=u);
-    if(ojratMode==='amt') $('ojratUnit').textContent=u;
-  });
+
+  function calcMelted(p18,vat){
+    let w=num('m_w'); if(!w) return null;
+    const grams = S.mUnit==='mq' ? w*MESGHAL : w;
+    const sel=$('m_purSel').value, pur = sel==='custom' ? num('m_pur') : +sel;
+    if(!pur) return null;
+    const pg=perGram(p18,pur), gold=grams*pg, fp=num('m_fee'), fee=gold*fp/100;
+    const rows=[];
+    if(S.mUnit==='mq') rows.push(['وزن به گرم', null, `${toFa(w)} مثقال × ${toFa(MESGHAL)} = ${g(grams)}`, 'info']);
+    rows.push(['قیمت هر گرم با این عیار', null, `${money(pg)}  (${toFa(pur)} ÷ ۷۵۰ × قیمت گرم ۱۸)`, 'info']);
+    rows.push(['ارزش طلا', gold, `${g(grams)} عیار ${toFa(pur)}`]);
+    if(S.mSide==='buy'){
+      const tax=fee*vat/100, total=gold+fee+tax;
+      if(fee) rows.push(['کارمزد / حق‌العمل', fee, pct(fp)]);
+      rows.push(['مالیات بر ارزش افزوده', tax, fee?`${pct(vat)} فقط از کارمزد`:'بدون کارمزد، مالیاتی تعلق نمی‌گیرد']);
+      return {rows,total,side:'buy',wrong:(gold+fee)*(1+vat/100),
+        note:'طلای آب‌شده و شمش اجرت ساخت ندارد. اصل طلا از مالیات معاف است؛ اگر کارمزدی گرفته شود، مالیات فقط به همان کارمزد تعلق می‌گیرد.'};
+    } else {
+      if(fee) rows.push(['کسر کارمزد خریدار', -fee, pct(fp), 'neg']);
+      rows.push(['مالیات', 0, 'از فروشنده‌ی شخصی مالیاتی کسر نمی‌شود', 'info']);
+      return {rows,total:gold-fee,side:'sell',note:'عیار را با برگه‌ی ری‌گیری معتبر بسنجید؛ هر واحد عیار مستقیماً روی مبلغ اثر دارد.'};
+    }
+  }
+
+  function calcCoin(p18,vat){
+    let wt,pur; const t=$('c_type').value;
+    if(t==='custom'){ wt=num('c_cw'); pur=num('c_cp'); } else { [wt,pur]=t.split('|').map(Number); }
+    const n=Math.max(Math.round(num('c_n')),0); if(!n||!wt||!pur) return null;
+    const intrinsic=wt*perGram(p18,pur), mkt=num('c_mkt');
+    const rows=[
+      ['ارزش ذاتی هر سکه', intrinsic, `${g(wt)} × عیار ${toFa(pur)} × قیمت روز طلا`],
+    ];
+    if(!mkt){
+      rows.push([`ارزش ذاتی ${toFa(n)} سکه`, intrinsic*n, 'برای فاکتور، قیمت بازار سکه را وارد کنید', 'info']);
+      return {rows,total:intrinsic*n,side:'info',note:'قیمت بازار سکه از ارزش ذاتی آن بیشتر است (حباب). برای محاسبه‌ی دقیق، قیمت روز سکه را وارد کنید.'};
+    }
+    const bubble=mkt-intrinsic;
+    rows.push(['قیمت بازار هر سکه', mkt, '']);
+    rows.push(['حباب هر سکه', bubble, intrinsic?`${pct(bubble/intrinsic*100)} ${bubble>=0?'بالاتر':'پایین‌تر'} از ارزش ذاتی`:'', bubble>0?'neg':'']);
+    const sub=mkt*n, fp=num('c_fee'), fee=sub*fp/100;
+    rows.push([`قیمت ${toFa(n)} سکه`, sub, `${toFa(n)} × ${money(mkt)}`]);
+    if(S.cSide==='buy'){
+      const tax=fee*vat/100;
+      if(fee) rows.push(['حق‌العمل فروشنده', fee, pct(fp)]);
+      rows.push(['مالیات بر ارزش افزوده', tax, fee?`${pct(vat)} فقط از حق‌العمل`:'خود سکه مشمول مالیات نیست']);
+      return {rows,total:sub+fee+tax,side:'buy',wrong:(sub+fee)*(1+vat/100),
+        note:'سکه‌ی بانکی اجرت ساخت ندارد و اصل آن از مالیات معاف است. قیمت سکه‌ی پلمپ بانکی و غیرپلمپ (دست‌دوم) در بازار متفاوت است؛ قیمت همان نوعی را وارد کنید که معامله می‌کنید.'};
+    } else {
+      if(fee) rows.push(['کسر حق‌العمل خریدار', -fee, pct(fp), 'neg']);
+      rows.push(['مالیات', 0, 'فروش سکه‌ی شخصی مالیات ندارد', 'info']);
+      return {rows,total:sub-fee,side:'sell',note:'سکه‌ی خارج از پلمپ یا آسیب‌دیده معمولاً کمی ارزان‌تر خریده می‌شود.'};
+    }
+  }
+
+  // ---------- render ----------
+  const HELP={
+    new:`<div class="formula">
+      <div>ارزش طلای خام = وزن × قیمت هر گرم ۱۸ عیار</div>
+      <div>اجرت = درصد اجرت × ارزش طلای خام</div>
+      <div>سود فروشنده = ۷٪ × (ارزش طلا + اجرت)</div>
+      <div>مالیات = ۱۰٪ × (اجرت + سود + حق‌العمل)</div>
+      <div><b>قیمت نهایی = طلا + اجرت + سود + حق‌العمل + مالیات</b></div></div>
+      <ul><li>طبق بند «ب» ماده ۲۶ قانون مالیات بر ارزش افزوده، <b>اصل طلا از مالیات معاف است</b>.</li>
+      <li>در فاکتور رسمی، ارزش طلا، اجرت، سود و مالیات باید جداگانه نوشته شوند.</li></ul>`,
+    used:`<div class="formula">
+      <div><b>خرید:</b> طلا × قیمت روز + سود فروشنده + مالیات (فقط روی سود)</div>
+      <div><b>فروش:</b> (وزن − وزن سنگ) × قیمت گرم ۱۸ × (عیار مبنا ÷ ۷۵۰)</div></div>
+      <ul><li>طلای دست‌دوم اجرت ساخت کامل ندارد.</li>
+      <li>بیشتر طلافروشی‌ها طلای دست‌دوم را با مبنای ۷۴۰ می‌خرند؛ با فاکتور به فروشگاه مبدأ معمولاً ۷۵۰.</li>
+      <li>پیش از فروش، از چند طلافروشی قیمت بگیرید و بپرسید با چه عیاری حساب می‌کنند و چقدر بابت سنگ کم کرده‌اند.</li></ul>`,
+    melted:`<div class="formula">
+      <div>مظنه = قیمت یک مثقال (۴٫۶۰۸۳ گرم) طلای عیار ۷۰۵</div>
+      <div>قیمت گرم ۱۸ عیار = مظنه ÷ ۴٫۳۳۱۸</div>
+      <div>قیمت هر گرم با عیار X = قیمت گرم ۱۸ × X ÷ ۷۵۰</div>
+      <div><b>ارزش = وزن (گرم) × قیمت هر گرم با عیار X</b></div></div>
+      <ul><li>طلای آب‌شده و شمش اجرت ساخت ندارد.</li>
+      <li>عیار را از برگه‌ی ری‌گیری آزمایشگاه معتبر وارد کنید.</li></ul>`,
+    coin:`<div class="formula">
+      <div>ارزش ذاتی = وزن سکه × (عیار ÷ ۷۵۰) × قیمت گرم ۱۸ عیار</div>
+      <div>حباب = قیمت بازار − ارزش ذاتی</div>
+      <div><b>خرید:</b> قیمت بازار × تعداد + حق‌العمل + مالیات (فقط روی حق‌العمل)</div></div>
+      <ul><li>سکه‌های بانکی (تمام، نیم، ربع، گرمی) عیار ۹۰۰ دارند.</li>
+      <li>حباب درصدی در ربع و گرمی معمولاً بیشتر از سکه‌ی تمام است.</li>
+      <li>برای سکه‌های پارسیان یا سکه‌های دارای اجرت، از بخش «طلای نو» استفاده کنید.</li></ul>`
+  };
 
   function calc(){
-    const w=num('weight'), p=num('price'), soodP=num('sood'), vatP=num('vat'), stone=num('stone'), invoice=num('invoice');
-    const gold = w*p;
-    const ojrat = ojratMode==='pct' ? gold*num('ojrat')/100 : num('ojrat');
-    const sood = (gold+ojrat)*soodP/100;
-    const vatBase = ojrat + sood + stone;
-    const vat = vatBase*vatP/100;
-    const total = gold + ojrat + sood + stone + vat;
+    const p18=num('p18'), vat=num('vat');
+    $('p18Words').textContent=p18?words(p18):'';
+    $('c_mktWords').textContent=num('c_mkt')?words(num('c_mkt')):'';
+    $('help').innerHTML=HELP[S.mode];
 
-    const vatWrong = (gold + ojrat + sood + stone)*vatP/100;
-    const totalWrong = gold + ojrat + sood + stone + vatWrong;
-    const diff = totalWrong - total;
+    const r = p18 ? ({new:calcNew,used:calcUsed,melted:calcMelted,coin:calcCoin})[S.mode](p18,vat) : null;
+    const side = r ? r.side : (S.mode==='new'?'buy':S.mode==='used'?S.uSide:S.mode==='melted'?S.mSide:S.cSide);
+    $('invoiceLbl').innerHTML = side==='sell'
+      ? 'مبلغ پیشنهادی طلافروش <span class="hint">(اختیاری، برای مقایسه)</span>'
+      : 'مبلغ فاکتور فروشنده <span class="hint">(اختیاری، برای مقایسه)</span>';
 
-    const has = gold>0;
-    $('r_gold').textContent = has?money(gold):'—';
-    $('r_goldLbl').textContent = has?`(${toFa(w)} گرم × ${money(p)})`:'';
-    $('r_ojrat').textContent = has?money(ojrat):'—';
-    $('r_ojratLbl').textContent = has && gold ? `(${pct(ojrat/gold*100)} از ارزش طلا)`:'';
-    $('r_sood').textContent = has?money(sood):'—';
-    $('r_soodLbl').textContent = has?`(${pct(soodP)} از طلا + اجرت)`:'';
-    $('row_stone').style.display = stone>0?'':'none';
-    $('r_stone').textContent = money(stone);
-    $('r_vat').textContent = has?money(vat):'—';
-    $('r_vatLbl').textContent = has?`(${pct(vatP)} از اجرت + سود${stone>0?' + حق‌العمل':''})`:'';
-    $('r_total').textContent = has?money(total):'—';
-    $('totalWords').textContent = has?words(total):'';
-    $('priceWords').textContent = p?words(p):'';
-    $('c_ok').textContent = has?money(total):'—';
-    $('c_bad').textContent = has?money(totalWrong):'—';
+    if(!r){
+      $('resBody').innerHTML='<div class="empty">'+(p18?'مشخصات را کامل کنید.':'ابتدا قیمت روز (گرم ۱۸ عیار یا مظنه) را وارد کنید.')+'</div>';
+      ['compare','diffMsg','invoiceMsg'].forEach(id=>$(id).style.display='none'); $('totalWords').textContent=''; return;
+    }
 
-    const dm=$('diffMsg');
-    if(has && diff>0){ dm.style.display=''; dm.innerHTML=`اگر فروشنده مالیات را روی کل قیمت حساب کند، <b>${money(diff)}</b> بیشتر از حق قانونی از شما گرفته است.`; }
-    else dm.style.display='none';
+    let html='<table>';
+    r.rows.forEach(([label,val,sub,cls])=>{
+      html+=`<tr class="${cls||''}"><td>${label}${sub?`<small>${sub}</small>`:''}</td><td>${val===null?'':money(val)}</td></tr>`;
+    });
+    const totalLbl = r.side==='sell'?'مبلغ دریافتی شما':r.side==='info'?'جمع ارزش ذاتی':'قیمت نهایی';
+    html+=`<tr class="total"><td>${totalLbl}</td><td>${money(r.total)}</td></tr></table>`;
+    if(r.note) html+=`<div class="alert info">${r.note}</div>`;
+    $('resBody').innerHTML=html;
+    $('totalWords').textContent=words(r.total);
 
-    const im=$('invoiceMsg');
-    if(has && invoice>0){
-      const d = invoice-total; im.style.display='';
-      const tol = Math.max(total*0.001, currency==='toman'?1000:10000); // small rounding tolerance
-      if (Math.abs(d)<=tol){ im.className='alert ok'; im.innerHTML='✅ مبلغ فاکتور با محاسبه‌ی درست همخوانی دارد.'; }
-      else if (d>0){
-        im.className='alert bad';
-        let extra = Math.abs(invoice-totalWrong)<=Math.max(tol,totalWrong*0.002) ? '<br>این مبلغ تقریباً برابر حالتی است که مالیات روی <b>کل قیمت طلا</b> کشیده شده؛ این روش طبق قانون درست نیست.' : '';
-        im.innerHTML=`⚠️ مبلغ فاکتور <b>${money(d)}</b> بیشتر از قیمت درست است (${pct(d/total*100)}).${extra}`;
-      } else { im.className='alert ok'; im.innerHTML=`مبلغ فاکتور ${money(-d)} کمتر از محاسبه‌ی ماست (احتمالاً سود یا اجرت کمتری گرفته شده).`; }
+    // Correct vs wrong VAT
+    const diff = r.wrong ? r.wrong - r.total : 0;
+    if(r.side==='buy' && diff>1){
+      $('compare').style.display=''; $('c_ok').textContent=money(r.total); $('c_bad').textContent=money(r.wrong);
+      $('diffMsg').style.display=''; $('diffMsg').innerHTML=`اگر مالیات روی کل مبلغ حساب شود، <b>${money(diff)}</b> بیشتر از حق قانونی از شما گرفته شده است.`;
+    } else { $('compare').style.display='none'; $('diffMsg').style.display='none'; }
+
+    // Invoice / offer check
+    const inv=num('invoice'), im=$('invoiceMsg');
+    if(inv>0 && r.side!=='info'){
+      im.style.display='';
+      const tol=Math.max(r.total*0.001, S.currency==='toman'?1000:10000), d=inv-r.total;
+      if(Math.abs(d)<=tol){ im.className='alert ok'; im.innerHTML='✅ مبلغ با محاسبه‌ی درست همخوانی دارد.'; }
+      else if(r.side==='buy'){
+        if(d>0){
+          im.className='alert bad';
+          const near = r.wrong && Math.abs(inv-r.wrong)<=Math.max(tol,r.wrong*0.002);
+          im.innerHTML=`⚠️ مبلغ فاکتور <b>${money(d)}</b> بیشتر از قیمت درست است (${pct(d/r.total*100)}).`+
+            (near?'<br>این مبلغ تقریباً برابر حالتی است که مالیات روی <b>کل مبلغ</b> کشیده شده؛ این روش طبق قانون درست نیست.':'');
+        } else { im.className='alert ok'; im.innerHTML=`مبلغ فاکتور ${money(-d)} کمتر از محاسبه‌ی ماست (احتمالاً سود یا اجرت کمتری گرفته شده).`; }
+      } else {
+        if(d<0){ im.className='alert bad'; im.innerHTML=`⚠️ پیشنهاد طلافروش <b>${money(-d)}</b> کمتر از این محاسبه است (${pct(-d/r.total*100)}). عیار مبنا، وزن سنگ و کارمزد را بپرسید.`; }
+        else { im.className='alert ok'; im.innerHTML=`✅ پیشنهاد طلافروش ${money(d)} بیشتر از این محاسبه است.`; }
+      }
     } else im.style.display='none';
   }
 
-  $('reset').addEventListener('click', ()=>{
-    ['weight','price','ojrat','stone','invoice'].forEach(id=>$(id).value='');
-    $('sood').value='7'; $('vat').value='10'; calc();
+  $('reset').addEventListener('click',()=>{
+    ['p18','mazaneh','n_w','n_oj','n_stone','u_w','u_sw','m_w','m_pur','c_mkt','c_cw','invoice'].forEach(id=>$(id).value='');
+    $('n_sood').value='7'; $('u_sood').value='7'; $('u_oj').value='0'; $('m_fee').value='0'; $('c_fee').value='0'; $('c_n').value='1'; $('vat').value='10'; $('c_cp').value='750';
+    calc();
   });
   calc();
 })();
