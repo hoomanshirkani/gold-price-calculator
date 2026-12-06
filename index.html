@@ -75,7 +75,7 @@
 
 <header>
   <h1>محاسبه قیمت واقعی طلا و سکه</h1>
-  <p>طلای نو · دست‌دوم · آب‌شده و شمش · سکه — با مالیات درست</p>
+  <p>طلای نو · دست‌دوم · آب‌شده و شمش · سکه — محاسبه‌ی شفاف برای خریدار و فروشنده</p>
 </header>
 
 <main>
@@ -315,8 +315,8 @@
       </div>
     </div>
     <div style="margin-top:14px" id="invoiceWrap">
-      <label for="invoice" id="invoiceLbl">مبلغ فاکتور فروشنده <span class="hint">(اختیاری، برای مقایسه)</span></label>
-      <div class="field"><input id="invoice" inputmode="numeric" placeholder="مبلغی که از شما خواسته‌اند"><span class="unit cur">تومان</span></div>
+      <label for="invoice" id="invoiceLbl">مبلغ فاکتور <span class="hint">(اختیاری، برای مقایسه)</span></label>
+      <div class="field"><input id="invoice" inputmode="numeric" placeholder="مبلغ نهایی فاکتور"><span class="unit cur">تومان</span></div>
     </div>
   </section>
 
@@ -326,8 +326,8 @@
     <div id="resBody"><div class="empty">قیمت روز و وزن را وارد کنید.</div></div>
     <div class="words" id="totalWords"></div>
     <div class="compare" id="compare" style="display:none">
-      <div class="box ok"><div class="t">✅ مالیات درست (فقط روی اجرت، سود و حق‌العمل)</div><div class="v" id="c_ok"></div></div>
-      <div class="box bad"><div class="t">❌ اگر مالیات روی کل مبلغ کشیده شود</div><div class="v" id="c_bad"></div></div>
+      <div class="box ok"><div class="t">✅ روش قانونی: مالیات فقط روی اجرت، سود و حق‌العمل</div><div class="v" id="c_ok"></div></div>
+      <div class="box bad"><div class="t">مقایسه: اگر مالیات روی کل مبلغ حساب شود</div><div class="v" id="c_bad"></div></div>
     </div>
     <div class="alert info" id="diffMsg" style="display:none"></div>
     <div class="alert" id="invoiceMsg" style="display:none"></div>
@@ -341,7 +341,7 @@
   </section>
 </main>
 
-<footer>این ماشین‌حساب صرفاً جهت اطلاع است و مشاوره مالی یا حقوقی نیست. قیمت روز را از منابع معتبر بگیرید.</footer>
+<footer>ابزاری برای شفافیت معامله، هم برای خریدار و هم برای طلافروش. صرفاً جهت اطلاع است و مشاوره مالی یا حقوقی نیست.</footer>
 
 <script>
 (function(){
@@ -441,7 +441,7 @@
       rows.push(['سود فروشنده', sood, `${pct(sp)}`]);
       rows.push(['مالیات بر ارزش افزوده', tax, `${pct(vat)} فقط از ${oj?'اجرت + ':''}سود`]);
       return {rows,total,side:'buy',wrong:(gold+oj+sood)*(1+vat/100),
-        note:'طلای دست‌دوم نباید اجرت ساخت کامل داشته باشد و مالیات فقط به سود فروشنده تعلق می‌گیرد.'};
+        note:'طلای دست‌دوم معمولاً اجرت ساخت ندارد و مالیات فقط به سود فروشنده تعلق می‌گیرد.'};
     } else {
       const basis=+$('u_basis').value, fair=net*p18, offer=net*perGram(p18,basis);
       const rows=[];
@@ -575,13 +575,13 @@
       <div>مالیات = ۱۰٪ × (اجرت + سود + حق‌العمل)</div>
       <div><b>قیمت نهایی = طلا + اجرت + سود + حق‌العمل + مالیات</b></div></div>
       <ul><li>طبق بند «ب» ماده ۲۶ قانون مالیات بر ارزش افزوده، <b>اصل طلا از مالیات معاف است</b>.</li>
-      <li>در فاکتور رسمی، ارزش طلا، اجرت، سود و مالیات باید جداگانه نوشته شوند.</li></ul>`,
+      <li>در صورتحساب الکترونیکی، ارزش طلا، اجرت، سود و مالیات جداگانه درج می‌شوند؛ این کار فاکتور را برای مشتری شفاف می‌کند.</li></ul>`,
     used:`<div class="formula">
       <div><b>خرید:</b> طلا × قیمت روز + سود فروشنده + مالیات (فقط روی سود)</div>
       <div><b>فروش:</b> (وزن − وزن سنگ) × قیمت گرم ۱۸ × (عیار مبنا ÷ ۷۵۰)</div></div>
       <ul><li>طلای دست‌دوم اجرت ساخت کامل ندارد.</li>
       <li>بیشتر طلافروشی‌ها طلای دست‌دوم را با مبنای ۷۴۰ می‌خرند؛ با فاکتور به فروشگاه مبدأ معمولاً ۷۵۰.</li>
-      <li>پیش از فروش، از چند طلافروشی قیمت بگیرید و بپرسید با چه عیاری حساب می‌کنند و چقدر بابت سنگ کم کرده‌اند.</li></ul>`,
+      <li>پیش از معامله، درباره‌ی عیار مبنا و وزن سنگ با طلافروش هماهنگ کنید تا محاسبه برای هر دو طرف روشن باشد.</li></ul>`,
     melted:`<div class="formula">
       <div>مظنه = قیمت یک مثقال (۴٫۶۰۸۳ گرم) طلای عیار ۷۰۵</div>
       <div>قیمت گرم ۱۸ عیار = مظنه ÷ ۴٫۳۳۱۸</div>
@@ -624,8 +624,8 @@
     const r = p18 ? ({new:calcNew,used:calcUsed,melted:calcMelted,coin:calcCoin})[S.mode](p18,vat) : null;
     const side = r ? r.side : (S.mode==='new'?'buy':S.mode==='used'?S.uSide:S.mode==='melted'?S.mSide:S.cSide);
     $('invoiceLbl').innerHTML = side==='sell'
-      ? 'مبلغ پیشنهادی طلافروش <span class="hint">(اختیاری، برای مقایسه)</span>'
-      : 'مبلغ فاکتور فروشنده <span class="hint">(اختیاری، برای مقایسه)</span>';
+      ? 'مبلغ پیشنهادی <span class="hint">(اختیاری، برای مقایسه)</span>'
+      : 'مبلغ فاکتور <span class="hint">(اختیاری، برای مقایسه)</span>';
 
     if(!r){
       $('resBody').innerHTML='<div class="empty">'+(p18?'مشخصات را کامل کنید.':'ابتدا قیمت روز (گرم ۱۸ عیار یا مظنه) را وارد کنید.')+'</div>';
@@ -646,7 +646,7 @@
     const diff = r.wrong ? r.wrong - r.total : 0;
     if(r.side==='buy' && diff>1){
       $('compare').style.display=''; $('c_ok').textContent=money(r.total); $('c_bad').textContent=money(r.wrong);
-      $('diffMsg').style.display=''; $('diffMsg').innerHTML=`اگر مالیات روی کل مبلغ حساب شود، <b>${money(diff)}</b> بیشتر از حق قانونی از شما گرفته شده است.`;
+      $('diffMsg').style.display=''; $('diffMsg').innerHTML=`تفاوت این دو روش <b>${money(diff)}</b> است. طبق قانون، اصل طلا معاف است و مالیات فقط به اجرت، سود و حق‌العمل تعلق می‌گیرد.`;
     } else { $('compare').style.display='none'; $('diffMsg').style.display='none'; }
 
     // Invoice / offer check
@@ -659,12 +659,12 @@
         if(d>0){
           im.className='alert bad';
           const near = r.wrong && Math.abs(inv-r.wrong)<=Math.max(tol,r.wrong*0.002);
-          im.innerHTML=`⚠️ مبلغ فاکتور <b>${money(d)}</b> بیشتر از قیمت درست است (${pct(d/r.total*100)}).`+
-            (near?'<br>این مبلغ تقریباً برابر حالتی است که مالیات روی <b>کل مبلغ</b> کشیده شده؛ این روش طبق قانون درست نیست.':'');
-        } else { im.className='alert ok'; im.innerHTML=`مبلغ فاکتور ${money(-d)} کمتر از محاسبه‌ی ماست (احتمالاً سود یا اجرت کمتری گرفته شده).`; }
+          im.innerHTML=`ℹ️ مبلغ فاکتور <b>${money(d)}</b> (${pct(d/r.total*100)}) بیشتر از این محاسبه است. ممکن است درصد اجرت یا سود متفاوتی در نظر گرفته شده باشد؛ ریز فاکتور را با هم مقایسه کنید.`+
+            (near?'<br>این عدد تقریباً برابر حالتی است که مالیات روی کل مبلغ حساب شده باشد. طبق قانون، مالیات فقط به اجرت، سود و حق‌العمل تعلق می‌گیرد.':'');
+        } else { im.className='alert ok'; im.innerHTML=`مبلغ فاکتور ${money(-d)} کمتر از این محاسبه است (احتمالاً با سود یا اجرت کمتری حساب شده).`; }
       } else {
-        if(d<0){ im.className='alert bad'; im.innerHTML=`⚠️ پیشنهاد طلافروش <b>${money(-d)}</b> کمتر از این محاسبه است (${pct(-d/r.total*100)}). عیار مبنا، وزن سنگ و کارمزد را بپرسید.`; }
-        else { im.className='alert ok'; im.innerHTML=`✅ پیشنهاد طلافروش ${money(d)} بیشتر از این محاسبه است.`; }
+        if(d<0){ im.className='alert bad'; im.innerHTML=`ℹ️ مبلغ پیشنهادی ${money(-d)} (${pct(-d/r.total*100)}) کمتر از این محاسبه است. معمولاً این تفاوت از عیار مبنا، وزن سنگ یا کارمزد می‌آید.`; }
+        else { im.className='alert ok'; im.innerHTML=`✅ مبلغ پیشنهادی ${money(d)} بیشتر از این محاسبه است.`; }
       }
     } else im.style.display='none';
   }
